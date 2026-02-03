@@ -1,0 +1,116 @@
+:root {
+    --spidey-red: #e23636;
+    --gwen-pink: #ff69b4;
+    --bg-color: #ffe6eb;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Fredoka', sans-serif;
+    background-color: var(--bg-color);
+    background-image: radial-gradient(circle at 10% 20%, rgba(255, 0, 0, 0.05) 10%, transparent 10.2%);
+    background-size: 20px 20px;
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    position: relative;
+}
+
+/* SCENE MANAGEMENT */
+.scene {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.5s ease;
+}
+
+.active-scene { opacity: 1; z-index: 100; pointer-events: all; display: flex; }
+.hidden-scene { opacity: 0; z-index: -1; pointer-events: none; display: none !important; }
+
+/* SCENE 1: LETTER */
+.web-letter-container {
+    animation: dropIn 1.5s ease-out;
+    position: relative;
+    z-index: 200;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+@keyframes dropIn {
+    0% { transform: translateY(-100vh); }
+    100% { transform: translateY(0); }
+}
+
+.hanging-web { width: 2px; height: 100px; background: #ccc; }
+.envelope { background: white; padding: 40px; border-radius: 15px; border: 4px solid var(--spidey-red); text-align: center; width: 300px; }
+.heart-seal { font-size: 3rem; position: absolute; top: -30px; left: 50%; transform: translateX(-50%); }
+
+/* BUTTONS */
+.comic-btn, .action-btn {
+    padding: 15px 35px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    font-family: 'Fredoka', sans-serif;
+    margin-top: 20px;
+    transition: transform 0.2s;
+    white-space: nowrap; /* Prevents text from breaking */
+    z-index: 300;
+}
+.comic-btn { background: var(--spidey-red); color: white; box-shadow: 0 5px 0 #9e1b1b; }
+.comic-btn:hover { transform: scale(1.1); }
+
+/* SCENE 2: ANIMATIONS */
+.gwen-svg { width: 250px; height: 250px; }
+.head-tilt { transform-origin: center bottom; animation: tiltHead 4s infinite ease-in-out; }
+.gwen-eyes path { animation: blink 4s infinite; transform-origin: center; }
+@keyframes tiltHead { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(5deg); } }
+@keyframes blink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+
+.dialogue-box { height: 60px; margin: 20px 0; text-align: center; }
+#typewriter-text { font-size: 1.8rem; font-family: 'Patrick Hand', cursive; }
+
+/* --- FIX FOR BUTTON ALIGNMENT --- */
+.buttons-container { 
+    position: relative; 
+    width: 100%; 
+    height: 100px; 
+    display: flex; 
+    justify-content: center; /* Centers them side by side */
+    align-items: center;
+    gap: 30px; /* Space between buttons */
+}
+
+.yes { 
+    background-color: var(--gwen-pink); 
+    color: white; 
+    transition: transform 0.3s ease; /* Smooth scaling */
+    min-width: 100px;
+}
+
+.no { 
+    background-color: #555; 
+    color: white; 
+    position: relative; /* Starts relative to sit beside Yes */
+    transition: top 0.2s, left 0.2s; 
+}
+
+/* SCENE 3 */
+.kiss-container { display: flex; align-items: center; justify-content: center; position: relative; }
+.kiss-spidey { width: 120px; animation: kissLeft 1.5s infinite alternate; }
+.kiss-gwen { width: 120px; animation: kissRight 1.5s infinite alternate; }
+@keyframes kissLeft { to { transform: translate(10px, -5px) rotate(10deg); } }
+@keyframes kissRight { to { transform: translate(-10px, -5px) rotate(-10deg); } }
+.heart-pop { position: absolute; font-size: 4rem; animation: floatUp 2s infinite; top: -30px; }
+@keyframes floatUp { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 0; transform: translateY(-50px); } }
+.floating-heart { position: fixed; font-size: 24px; animation: fall linear forwards; pointer-events: none; z-index: 500; }
+@keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
